@@ -49,3 +49,31 @@
 * [`AflahXrd`](https://github.com/nexusNw)
 * [`MR.Nima`](https://github.com/DarkMakerofc)
 * [`EDM-OFFICIAL`](https://github.com/edm-official)
+
+## MEGA file helper
+
+`lib/mega.js` provides JSON metadata, bounded Base64 file data, and streaming download for public MEGA file links. Install dependencies with `npm install`, then:
+
+```js
+const { getMegaInfo, getMegaFile, downloadMegaFile } = require('./lib/mega')
+
+const url = 'https://mega.nz/file/FILE_ID#FILE_KEY'
+async function main() {
+  const info = await getMegaInfo(url)
+  console.log(JSON.stringify(info, null, 2))
+
+  const file = await getMegaFile(url)
+  console.log(file.name, file.dataEncoding, file.data.length)
+
+  const downloaded = await downloadMegaFile(url, './downloads', {
+    onProgress: ({ bytesLoaded, bytesTotal }) => {
+      console.log(`${bytesLoaded}/${bytesTotal}`)
+    }
+  })
+  console.log(downloaded.path)
+}
+
+main().catch(console.error)
+```
+
+`getMegaFile()` returns file data as Base64 and buffers up to 25 MiB by default. Use `downloadMegaFile()` for larger files; it streams to disk and will fail rather than overwrite an existing file. The metadata uses `size` in bytes and includes `sizeFormatted` and `extension`. The original link is never returned because its fragment contains the decryption key. This helper handles individual public file links, not folders or account-only content.
