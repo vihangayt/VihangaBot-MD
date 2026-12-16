@@ -49,3 +49,28 @@
 * [`AflahXrd`](https://github.com/nexusNw)
 * [`MR.Nima`](https://github.com/DarkMakerofc)
 * [`EDM-OFFICIAL`](https://github.com/edm-official)
+
+## MEGA file helper
+
+`lib/mega.js` provides metadata lookup and streaming download for public MEGA file links. Install dependencies with `npm install`, then:
+
+```js
+const { getMegaInfo, downloadMegaFile } = require('./lib/mega')
+
+const url = 'https://mega.nz/file/FILE_ID#FILE_KEY'
+async function main() {
+  const info = await getMegaInfo(url)
+  console.log(info.name, info.size)
+
+  const downloaded = await downloadMegaFile(url, './downloads', {
+    onProgress: ({ bytesLoaded, bytesTotal }) => {
+      console.log(`${bytesLoaded}/${bytesTotal}`)
+    }
+  })
+  console.log(downloaded.path)
+}
+
+main().catch(console.error)
+```
+
+Downloads are streamed to disk and will fail rather than overwrite an existing file. This helper handles individual public file links, not folders or account-only content.
