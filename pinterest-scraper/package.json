@@ -1,0 +1,16 @@
+{
+  "name": "pinterest-cookie-scraper",
+  "version": "1.0.2",
+  "description": "Zero-dependency Pinterest scraper for Node.js: log in with cookies, search pins, scrape your home feed (FYP), and download images or videos.",
+  "main": "index.js",
+  "bin": { "pinterest-scraper": "cli.js" },
+  "files": ["index.js", "cli.js", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["pinterest", "scraper", "pinterest-scraper", "pinterest-downloader", "fyp", "cookies", "nodejs", "cli"],
+  "author": "Vihanga <https://vihangayt.com>",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/vihangafr/pinterest-cookie-scraper.git" },
+  "homepage": "https://github.com/vihangafr/pinterest-cookie-scraper#readme",
+  "bugs": { "url": "https://github.com/vihangafr/pinterest-cookie-scraper/issues" }
+}
