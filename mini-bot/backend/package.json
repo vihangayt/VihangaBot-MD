@@ -1,0 +1,25 @@
+{
+  "name": "vihanga-md-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vihanga MD mini bot backend: multi-session WhatsApp bot server (Baileys + MongoDB).",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --max-old-space-size=460 src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "author": "Vihanga <vihangamd1@gmail.com> (https://vihangayt.com)",
+  "license": "MIT",
+  "dependencies": {
+    "baileys": "7.2.3",
+    "express": "^5.3.0",
+    "mongodb": "^7.10.1",
+    "node-webpmux": "^3.2.1",
+    "pino": "^10.4.0",
+    "sharp": "^0.35.6"
+  }
+}

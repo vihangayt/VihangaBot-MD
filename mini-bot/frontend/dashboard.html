@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Vihanga MD</title>
+  <meta name="theme-color" content="#06080c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-fx"><div class="grid-lines"></div></div>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="Vihanga MD"></a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <button class="btn ghost sm hidden" id="signout" type="button">Sign out</button>
+        <a class="btn sm" id="nav-connect" href="./#connect">Connect a bot</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login -->
+  <main id="auth" class="auth-wrap hidden">
+    <div class="panel glow auth-card">
+      <img class="logo" src="assets/logo.png" alt="">
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="sub" id="auth-sub">Log in with your WhatsApp number and dashboard password.</p>
+      <div class="alert err" id="login-alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="l-num">WhatsApp number</label>
+          <div class="input-group"><span class="prefix">+</span><input class="input" id="l-num" inputmode="numeric" autocomplete="username" placeholder="94771234567"></div>
+        </div>
+        <div class="field">
+          <label for="l-pw">Password <button class="link-btn" type="button" id="to-forgot">Forgot password?</button></label>
+          <div class="input-group">
+            <input class="input" id="l-pw" type="password" autocomplete="current-password" placeholder="Your dashboard password" style="padding-left:16px">
+            <button type="button" class="eye" data-eye="l-pw" aria-label="Show password"></button>
+          </div>
+        </div>
+        <button class="btn block" type="submit">Log in</button>
+      </form>
+
+      <form id="forgot-form" class="hidden" novalidate>
+        <div class="field">
+          <label for="f-num">WhatsApp number</label>
+          <div class="input-group"><span class="prefix">+</span><input class="input" id="f-num" inputmode="numeric" placeholder="94771234567"></div>
+        </div>
+        <button class="btn block" type="submit">Send temporary password</button>
+        <p class="note"><button class="link-btn" type="button" id="to-login">Back to login</button></p>
+      </form>
+
+      <div class="divider">new here?</div>
+      <a class="btn ghost block" href="./#connect">Connect your WhatsApp</a>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <main id="dash" class="dash hidden">
+    <div class="wrap">
+      <div class="panel dash-head">
+        <div class="who">
+          <div class="avatar" id="avatar">V</div>
+          <div>
+            <h1 id="u-number">+—</h1>
+            <div class="meta"><span class="badge" id="u-status">—</span><span id="u-server"></span><span id="u-since"></span></div>
+          </div>
+        </div>
+        <div class="dash-actions">
+          <button class="btn ghost sm" id="btn-refresh" type="button">Refresh</button>
+          <button class="btn ghost sm" id="btn-restart" type="button">Restart bot</button>
+          <button class="btn danger sm" id="btn-logout" type="button">Log out bot</button>
+        </div>
+      </div>
+
+      <div class="panel reconnect hidden" id="reconnect">
+        <div class="card-head" style="margin-bottom:14px">
+          <div>
+            <h2>Reconnect your bot</h2>
+            <p id="reconnect-msg">Your bot is not linked right now. Link it again, your settings are kept.</p>
+          </div>
+        </div>
+        <div class="connect-card" id="reconnect-root"></div>
+      </div>
+
+      <div class="dash-grid">
+        <aside class="panel side" id="side">
+          <a href="#s-general" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>General</a>
+          <a href="#s-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="4"/></svg>Status</a>
+          <a href="#s-protect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Protection</a>
+          <a href="#s-activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Activity</a>
+          <a href="#s-access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Sudo users</a>
+          <a href="#s-account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Account</a>
+        </aside>
+
+        <div id="settings-root">
+          <section class="panel card" id="s-general">
+            <div class="card-head"><div><h2>General</h2><p>How your bot responds to commands.</p></div></div>
+            <div class="setting"><div class="txt"><b>Command prefix</b><span>Symbol before every command, e.g. <code>.menu</code></span></div><div class="ctl"><input class="input" data-k="prefix" maxlength="3" style="width:90px;text-align:center;font-weight:700"></div></div>
+            <div class="setting"><div class="txt"><b>Work mode</b><span>Who can use the bot's commands</span></div><div class="ctl"><div class="seg" data-seg="mode"><button data-v="public">public</button><button data-v="private">private</button><button data-v="inbox">inbox</button><button data-v="groups">groups</button></div></div></div>
+          </section>
+
+          <section class="panel card" id="s-status">
+            <div class="card-head"><div><h2>Status</h2><p>What happens when your contacts post a status.</p></div></div>
+            <div class="setting"><div class="txt"><b>Auto view status</b><span>Mark every new status as seen</span></div><div class="ctl"><label class="switch"><input type="checkbox" data-k="autoViewStatus"><span class="track"></span></label></div></div>
+            <div class="setting"><div class="txt"><b>Auto like status</b><span>React to statuses with a random emoji below</span></div><div class="ctl"><label class="switch"><input type="checkbox" data-k="autoLikeStatus"><span class="track"></span></label></div></div>
+            <div class="setting"><div class="txt"><b>Status reaction emojis</b><span>Separate with spaces</span></div><div class="ctl wide"><input class="input emoji-input" data-k="statusEmojis" data-type="emojis"></div></div>
+          </section>
+
+          <section class="panel card" id="s-protect">
+            <div class="card-head"><div><h2>Protection</h2><p>Never miss deleted or disappearing content.</p></div></div>
+            <div class="setting"><div class="txt"><b>Anti delete</b><span>Recover deleted messages. Inbox sends them to you privately.</span></div><div class="ctl"><div class="seg" data-seg="antiDelete"><button data-v="off">off</button><button data-v="inbox">inbox</button><button data-v="chat">chat</button></div></div></div>
+            <div class="setting"><div class="txt"><b>Anti view once</b><span>Save view-once photos & videos automatically</span></div><div class="ctl"><div class="seg" data-seg="antiViewOnce"><button data-v="off">off</button><button data-v="inbox">inbox</button><button data-v="chat">chat</button></div></div></div>
+            <div class="setting"><div class="txt"><b>Anti call</b><span>Reject incoming calls automatically</span></div><div class="ctl"><label class="switch"><input type="checkbox" data-k="antiCall"><span class="track"></span></label></div></div>
+            <div class="setting"><div class="txt"><b>Call reject message</b><span>Sent to the caller</span></div><div class="ctl wide"><textarea class="input" data-k="antiCallMessage" maxlength="300"></textarea></div></div>
+          </section>
+
+          <section class="panel card" id="s-activity">
+            <div class="card-head"><div><h2>Activity</h2><p>How your account appears to others.</p></div></div>
+            <div class="setting"><div class="txt"><b>Always online</b><span>Show “online” while the bot runs</span></div><div class="ctl"><label class="switch"><input type="checkbox" data-k="alwaysOnline"><span class="track"></span></label></div></div>
+            <div class="setting"><div class="txt"><b>Auto read</b><span>Blue-tick incoming messages</span></div><div class="ctl"><label class="switch"><input type="checkbox" data-k="autoRead"><span class="track"></span></label></div></div>
+            <div class="setting"><div class="txt"><b>Fake presence</b><span>Show typing or recording when a message arrives</span></div><div class="ctl"><div class="seg" data-seg="presence"><button data-v="off">off</button><button data-v="typing">typing</button><button data-v="recording">recording</button></div></div></div>
+            <div class="setting"><div class="txt"><b>Auto react</b><span>React to incoming messages</span></div><div class="ctl"><label class="switch"><input type="checkbox" data-k="autoReact"><span class="track"></span></label></div></div>
+            <div class="setting"><div class="txt"><b>Reaction emojis</b><span>Separate with spaces</span></div><div class="ctl wide"><input class="input emoji-input" data-k="reactEmojis" data-type="emojis"></div></div>
+          </section>
+
+          <section class="panel card" id="s-access">
+            <div class="card-head"><div><h2>Sudo users</h2><p>These numbers can use owner commands too (max 10).</p></div></div>
+            <div class="row2" style="grid-template-columns:1fr auto">
+              <div class="input-group"><span class="prefix">+</span><input class="input" id="sudo-input" inputmode="numeric" placeholder="94771234567"></div>
+              <button class="btn" type="button" id="sudo-add">Add</button>
+            </div>
+            <div class="tags" id="sudo-tags"></div>
+          </section>
+
+          <section class="panel card" id="s-account">
+            <div class="card-head"><div><h2>Change password</h2><p>You'll stay logged in on this device.</p></div></div>
+            <div class="alert" id="pw-alert"></div>
+            <form id="pw-form" novalidate>
+              <div class="field"><label for="pw-cur">Current password</label><input class="input" id="pw-cur" type="password" autocomplete="current-password"></div>
+              <div class="row2">
+                <div class="field"><label for="pw-new">New password</label><input class="input" id="pw-new" type="password" autocomplete="new-password"></div>
+                <div class="field"><label for="pw-new2">Confirm</label><input class="input" id="pw-new2" type="password" autocomplete="new-password"></div>
+              </div>
+              <button class="btn" type="submit">Update password</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="savebar" id="savebar"><span>You have unsaved changes</span><button class="btn ghost sm" id="discard" type="button">Discard</button><button class="btn sm" id="save" type="button">Save changes</button></div>
+  <div class="toast-host" id="toasts"></div>
+  <div class="modal" id="modal"><div class="panel"><h3 id="m-title"></h3><p id="m-text"></p><div class="acts"><button class="btn ghost sm" id="m-no" type="button">Cancel</button><button class="btn danger sm" id="m-yes" type="button">Confirm</button></div></div></div>
+
+  <script src="js/config.js"></script>
+  <script src="vendor/qr-code-styling.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/connect.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
