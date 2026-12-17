@@ -1,0 +1,22 @@
+{
+  "name": "Vihanga MD Backend",
+  "description": "Multi-session WhatsApp mini bot server (Baileys + MongoDB). Deploy one app per SERVER_ID.",
+  "keywords": ["whatsapp", "bot", "baileys", "vihanga-md"],
+  "stack": "heroku-24",
+  "buildpacks": [{ "url": "heroku/nodejs" }],
+  "formation": { "web": { "quantity": 1, "size": "basic" } },
+  "env": {
+    "MONGODB_URI": { "description": "MongoDB Atlas connection string (same for all servers)", "required": true },
+    "DB_NAME": { "description": "Database name", "value": "vihangamd" },
+    "SERVER_ID": { "description": "Unique id for this app: vmd-1, vmd-2 ... must match the frontend config", "required": true },
+    "SERVER_URL": { "description": "This app's public URL (optional, for monitoring)", "required": false },
+    "MAX_SESSIONS": { "description": "Max bots on this app", "value": "50" },
+    "JWT_SECRET": { "description": "Long random string, identical on every backend", "required": true },
+    "FRONTEND_URL": { "description": "Your Vercel site URL", "value": "https://vihanga-md.vercel.app" },
+    "CORS_ORIGINS": { "description": "Allowed site origins (comma separated) or *", "value": "*" },
+    "BOT_NAME": { "value": "VIHANGA MD" },
+    "OWNER_NAME": { "value": "Vihanga" },
+    "OWNER_NUMBER": { "value": "94762898541" },
+    "ADMIN_KEY": { "description": "Optional key for /api/admin/sessions", "required": false }
+  }
+}
